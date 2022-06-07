@@ -31,11 +31,11 @@ cd /path/to/repo_root
 patch -p1 < /path/to/metricwise_docker.patch
 ```
 
-### Run the project
+## Running the project
 
 After performing [First-Time Setup](#first-time-setup), you can use `docker-compose` commands normally. Get started with `docker-compose up -d` and access the site at http://localhost:8069
 
-### Logging
+## Logging
 
 The Odoo log can be monitored using
 
@@ -43,7 +43,7 @@ The Odoo log can be monitored using
 tail -f docker/log/odoo.log
 ```
 
-### Debugging
+## Debugging
 
 This project doesn't have access to `invoke` commands, so how do we `invoke debug`? We can add `ipdb`'s `set_trace` in our code as normal. In order to monitor the breakpoints, we can run the following command:
 
