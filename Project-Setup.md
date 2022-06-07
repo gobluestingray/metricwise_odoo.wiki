@@ -23,7 +23,14 @@ docker-compose.yml
 ```
 
 * Patch the repo to add the Blue Stingray Docker-related setup
+    1. Download [the patch file](https://gist.github.com/bluestingray/a2efa5319a816160f0e9791a53e20b52)
+    2. Apply the patch
+
+```
+cd /path/to/repo_root
+patch -p1 < /path/to/metricwise_docker.patch
+```
 
 ### Run the project
 
-Currently, there is minimal configuration available. Check out the `feature/15.0/dockerize` branch, then you can `docker-compose up -d` and access the site at http://localhost:8069
+After performing [First-Time Setup](#first-time-setup), you can use `docker-compose` commands normally. Get started with `docker-compose up -d` and access the site at http://localhost:8069
