@@ -34,3 +34,11 @@ patch -p1 < /path/to/metricwise_docker.patch
 ### Run the project
 
 After performing [First-Time Setup](#first-time-setup), you can use `docker-compose` commands normally. Get started with `docker-compose up -d` and access the site at http://localhost:8069
+
+### Logging
+
+The Odoo log can be monitored using
+
+```
+tail -f docker/log/odoo.log
+```
