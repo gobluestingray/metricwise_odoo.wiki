@@ -42,3 +42,18 @@ The Odoo log can be monitored using
 ```
 tail -f docker/log/odoo.log
 ```
+
+### Debugging
+
+This project doesn't have access to `invoke` commands, so how do we `invoke debug`? We can add `ipdb`'s `set_trace` in our code as normal. In order to monitor the breakpoints, we can run the following command:
+
+```
+docker attach --detach-keys="ctrl-c" $(docker ps -q --filter name=<directory_name>_<container_name>)
+```
+
+For example, if you cloned this repo into a default directory named `metricwise_odoo`, then that command would look like:
+
+```
+docker attach --detach-keys="ctrl-c" $(docker ps -q --filter name=metricwise_odoo_web)
+```
+
