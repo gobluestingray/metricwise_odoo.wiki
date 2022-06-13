@@ -57,3 +57,16 @@ For example, if you cloned this repo into a default directory named `metricwise_
 docker attach --detach-keys="ctrl-c" $(docker ps -q --filter name=metricwise_odoo_web)
 ```
 
+## Branches, Commits, and PR Descriptions
+
+For MetricWise, branch names and commit messages will be slightly different than our normal format.
+
+* For Branches, omit the PM Task Number from the branch name.
+```
+ feature/15.0/example
+```
+* For Commits, prepend the Jira Task Number to the commit message. Additionally, exclude the Task Link in the commit messages.
+```
+[BLUE-1][ADD]...
+```
+* Since we are omitting the Task Link in the commit messages, we will instead be manually adding this to the PR description when creating the Pull Request. This should maintain the same format as our current PR descriptions. This is to keep the link to our internal task, while keeping our internal processes out of the actual commits.
