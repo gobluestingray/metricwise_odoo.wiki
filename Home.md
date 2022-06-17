@@ -9,7 +9,7 @@ MetricWise is using Odoo 15 Community edition. Their repository is based on dire
 For simplicity, you may want to clone just the `15.0` branch to start
 
 ```
-git clone --depth=1 --branch=15.0 git@github.com:gobluestingray/metricwise_odoo.git metricwise
+git clone --branch=15.0 git@github.com:gobluestingray/metricwise_odoo.git metricwise
 ```
 
 ### First-time setup
