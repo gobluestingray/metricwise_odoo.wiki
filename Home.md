@@ -77,3 +77,17 @@ For MetricWise, branch names and commit messages will be slightly different than
 * Once a PR has been approved internally, it will then be submitted to MetricWise for review. This will be done by creating a second Pull Request into the upstream repo, MetricWise/odoo. This second PR will not be merged, but instead a patch will be generated from it once approved by MetricWise.
 
 * To open a Pull Request to the upstream repo, go to the Pull Requests Tab, and select the New Pull Request button. Set the base repository to MetricWise/odoo on the 15.0 branch.
+
+* Additionally, once MetricWise/odoo PRs are approved, some MetricWise PRs will also be PR'd upstream into odoo/odoo. This will be done via the same method as above, creating a PR to upstream from the Pull Requests Tab.
+    * Submitting PRs upstream to odoo/odoo should not take up more than 20% of the task's time.
+    * To determine whether a task should be submitted upstream to odoo/odoo, we will be using our best judgement to deem if a feature or fix is good for the general community. Some tasks may have a note that it will/won't be submitted to odoo/odoo.
+
+
+## Managing Tasks
+
+* MetricWise manages tasks through Jira. As of July 1st, three Blue Stingray members have limited access to MetricWise's Jira instance. MetricWise would like us to log the amount of hours spent on the task once the task is complete. If you do not have access to the Jira Instance, let a team member that does have access know to log the hours for the task in Jira. These will be taken from Odoo PM.
+
+
+## Style Guidelines
+
+* Since MetricWise would like us to submit to odoo/odoo, we should try and follow their JS Coding Guidelines for any tasks requiring Javascript. These guidelines can be found [here](https://github.com/odoo/odoo/wiki/Javascript-coding-guidelines). We currently do not have a linter set up for JS.
