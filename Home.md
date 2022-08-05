@@ -91,3 +91,37 @@ For MetricWise, branch names and commit messages will be slightly different than
 ## Style Guidelines
 
 * Since MetricWise would like us to submit to odoo/odoo, we should try and follow their JS Coding Guidelines for any tasks requiring Javascript. These guidelines can be found [here](https://github.com/odoo/odoo/wiki/Javascript-coding-guidelines). We currently do not have a linter set up for JS.
+
+
+## Keeping the Repository up-to-date
+
+* Since we are working on a fork, we need to keep our repository up-to-date with the MetricWise repository. To do this, we'll add a new remote repo to the repository.
+
+```
+git remote add upstream https://github.com/MetricWise/odoo.git
+```
+
+* Once you have added the remote, fetch from the remote.
+```
+git fetch upstream
+```
+
+* Make sure you are on the 15.0 branch
+
+```
+git checkout 15.0
+```
+
+* Rebase the changes from the remote
+
+```
+git rebase upstream/15.0
+```
+
+* Finally, force push to the 15.0 branch
+
+```
+git push -f origin 15.0
+```
+
+The 15.0 branch should now be up to date with MetricWise's 15.0 branch.
