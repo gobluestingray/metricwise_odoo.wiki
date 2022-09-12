@@ -76,7 +76,32 @@ For MetricWise, branch names and commit messages will be slightly different than
 
 * Once a PR has been approved internally, it will then be submitted to MetricWise for review. This will be done by creating a second Pull Request into the upstream repo, MetricWise/odoo. This second PR will not be merged, but instead a patch will be generated from it once approved by MetricWise.
 
+* Before submitting the Pull Request upstream, ensure the branch is up-to-date with the upstream 15.0 branch, by rebasing with the -i flag. Drop any interstitial commits not of your creation.
+
+```
+git rebase -i upstream/15.0
+```
+
 * To open a Pull Request to the upstream repo, go to the Pull Requests Tab, and select the New Pull Request button. Set the base repository to MetricWise/odoo on the 15.0 branch.
+
+* Adam would also like a second PR into MetricWise/odoo-metricwise to facilitate automated testing. Since the gobluestingray/metricwise_odoo is a fork of MetricWise/odoo and not MetricWise/odoo-metricwise, PRs cannot be directly created into it. Instead, these will be PR'd by creating a patch in the Dockerfile on the gobluestingray/odoo-metricwise repo, which will be PR'd into the upstream MetricWise/odoo-metricwise repo.
+
+* To do this, first create a branch with the JIRA task # as the name on the gobluestingray/odoo-metricwise repo.
+
+* Then, add the code as a patch to the Dockerfile found in `docker/odoo/Dockerfile`, in the following format:
+
+```
+ADD https://patch-diff.githubusercontent.com/raw/gobluestingray/metricwise_odoo/pull/<PR Number>.diff /tmp/
+RUN patch -d /usr/lib/python3/dist-packages/odoo -p1 </tmp/<PR Number>.diff
+```
+
+* For example, the [Date Quick Links PR #1](https://github.com/gobluestingray/metricwise_odoo/pull/1) was added as a patch to the Dockerfile as such:
+
+```
+ADD https://patch-diff.githubusercontent.com/raw/gobluestingray/metricwise_odoo/pull/1.diff /tmp/
+RUN patch -d /usr/lib/python3/dist-packages/odoo -p1 </tmp/1.diff
+```
+* Then, create a Pull Request into the upstream MetricWise/odoo-metricwise repo.
 
 * Additionally, once MetricWise/odoo PRs are approved, some MetricWise PRs will also be PR'd upstream into odoo/odoo. This will be done via the same method as above, creating a PR to upstream from the Pull Requests Tab.
     * Submitting PRs upstream to odoo/odoo should not take up more than 20% of the task's time.
@@ -117,6 +142,13 @@ git checkout 15.0
 ```
 git rebase upstream/15.0
 ```
+
+* If there are merge conflicts when rebasing, then the upstream repo has likely been rebased to a different `HEAD` position. In this case, we will perform a hard reset on the `upstream` `15.0` branch to ensure that our commit history is in sync with the upstream commit history
+
+```
+git reset --hard upstream/15.0
+```
+
 
 * Finally, force push to the 15.0 branch
 
