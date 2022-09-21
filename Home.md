@@ -157,3 +157,42 @@ git push -f origin 15.0
 ```
 
 The 15.0 branch should now be up to date with MetricWise's 15.0 branch.
+
+
+### Building the odoo-metricwise Repo
+
+The odoo-metricwise Repo is set up a bit different than the metricwise_odoo repo. All changed core contents are added via patches present in the docker/odoo/patches directory. To begin using this repo, first clone it down to your local:
+
+```
+git clone git@github.com:gobluestingray/odoo-metricwise.git
+```
+
+Once you've cloned it, run this command to generate some of the necessary directories:
+
+```
+pushd odoo-metricwise && mkdir -p .git/hooks && ln -sf ../../hooks/pre-commit .git/hooks/pre-commit && popd
+```
+
+Then, initialize the git submodules
+
+```
+git submodule update --init
+```
+
+Once the submodules have been updated, update the Docker image by running:
+
+```
+./pull.sh
+```
+
+Once your docker image has been updated, to start up the containers for the first time, or to nuke everything and restart, run:
+```
+./run.sh -b
+```
+
+You should be able to access the Odoo server at localhost now.
+
+To run tests, use the following command:
+```
+./test.sh -b
+```
